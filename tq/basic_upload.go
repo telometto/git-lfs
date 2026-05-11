@@ -57,11 +57,11 @@ func (a *basicUploadAdapter) DoTransfer(ctx interface{}, t *Transfer, cb Progres
 
 	if req.Header.Get("Transfer-Encoding") == "chunked" {
 		req.TransferEncoding = []string{"chunked"}
+		req.ContentLength = -1
 	} else {
 		req.Header.Set("Content-Length", strconv.FormatInt(t.Size, 10))
+		req.ContentLength = t.Size
 	}
-
-	req.ContentLength = t.Size
 
 	f, err := os.OpenFile(t.Path, os.O_RDONLY, 0644)
 	if err != nil {
